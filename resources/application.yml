@@ -1,0 +1,50 @@
+server:
+  port: 8888
+  connection-timeout: 60000
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 123456
+    url: jdbc:mysql://localhost:3306/bs_xk?useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&serverTimezone=GMT%2b8&allowPublicKeyRetrieval=true
+  thymeleaf:
+    cache: false #关闭缓存
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+  # 修正后的邮件配置（适配Spring Boot 2.1.0.RELEASE）
+  mail:
+    host: smtp.qq.com  # 邮箱SMTP服务器地址（QQ邮箱固定）
+    username: 2412364827@qq.com  # 你的QQ邮箱
+    password: srfvknwnjiypdiig  # 邮箱授权码（不是登录密码！）
+    port: 587  # QQ邮箱SMTP端口（固定587）
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          auth: true  # 必须开启认证
+          starttls:
+            enable: true  # 开启TLS加密（QQ邮箱强制要求）
+        debug: false  # 关闭调试模式（生产环境建议关闭）
+
+# 以下是你原有配置，保持不变
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.example.entity
+
+pagehelper:
+  helper-dialect: mysql
+  reasonable: true
+  support-methods-arguments: true
+  params: count=countSql
+
+authority:
+  info: '[{"models":[{"modelId":1,"operation":[1,2,3,4]},{"modelId":2,"operation":[1,2,3,4]},{"modelId":3,"operation":[1,2,3,4]},{"modelId":4,"operation":[1,2,3,4]},{"modelId":5,"operation":[1,2,3,4]},{"modelId":6,"operation":[1,2,3,4]},{"modelId":7,"operation":[1,2,3,4]},{"modelId":8,"operation":[1,2,3,4]}],"level":1,"modelId":1,"name":"管理员"},{"models":[{"modelId":6,"operation":[4,1,2,3]},{"modelId":7,"operation":[4,1,2,3]},{"modelId":8,"operation":[4]}],"level":2,"modelId":2,"name":"教师"},{"models":[{"modelId":6,"operation":[4]},{"modelId":7,"operation":[4]},{"modelId":8,"operation":[4,1,2,3]}],"level":3,"modelId":3,"name":"学生"}]'
+
+logging:
+  file: log/my.log
+
+open:
+  browser:
+    url: 'http://localhost:8888/end/page/login.html'

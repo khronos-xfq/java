@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:v-on="http://www.w3.org/1999/xhtml"
+      xmlns:v-bind="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta http-equiv="pragma" content="no-cache"/>
+    <meta http-equiv="content-type" content="no-cache, must-revalidate"/>
+    <meta http-equiv="expires" content="Wed, 26 Feb 1997 08:21:57 GMT"/>
+    <title>个人信息</title>
+
+    <link href="../css/bootstrap.css" rel="stylesheet"/>
+    <link href="../css/font-awesome.css" rel="stylesheet"/>
+    <link href="../css/custom-styles.css" rel="stylesheet"/>
+    <link href="../css/element/index.css" rel="stylesheet"/>
+
+    <style>
+        [v-cloak] {
+            display: none;
+        }
+
+        .table th, .table td {
+            text-align: center !important;
+            vertical-align: middle !important;
+        }
+    </style>
+</head>
+<body>
+<div id="wrapper" v-cloak>
+    <div class="row">
+        <div class="col-md-12" style="height:60px;">
+            <nav class="navbar navbar-default top-navbar" role="navigation">
+                <div class="row">
+                    <div class="col-md-2">
+                        <a class="navbar-brand" style="width:100%; background-color: darkslateblue"><strong
+                                style="font-size: 20px;">学生选课管理系统</strong></a>
+                    </div>
+                    <div class="col-md-10">
+
+                        <ul class="nav navbar-top-links navbar-right">
+                            <li style="color: white">欢迎您，{{ user.name }}</li>
+                            <li class="dropdown">
+                                <a class="dropdown-toggle" data-toggle="dropdown" href="#" aria-expanded="false">
+                                    <i class="fa fa-user fa-fw"></i> <i class="fa fa-caret-down"></i>
+                                </a>
+                                <ul class="dropdown-menu dropdown-user">
+                                    <li><a href="javascript:void(0)" @click="personalPage"><i
+                                            class="fa fa-user fa-fw"></i> 个人信息</a>
+                                    </li>
+                                    <li class="divider"></li>
+                                    <li><a href="javascript:void(0)" @click="logout"><i
+                                            class="fa fa-sign-out fa-fw"></i> 退出</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-2">
+            <nav id="nav-id" class="navbar-default navbar-side" role="navigation">
+                <div class="sidebar-collapse">
+                    <ul class="nav" id="main-menu">
+
+                        <li>
+                            <a href="#"><i class="fa fa-sitemap"></i> 信息管理<span class="fa arrow"></span></a>
+                            <ul class="nav nav-second-level collapse in">
+                                <li v-if="user.level === 1">
+                                    <a href="adminInfo.html"><i class="fa fa-table sub-icon-mg"
+                                                                aria-hidden="true"></i><span
+                                            class="mini-sub-pro">管理员信息</span></a>
+                                </li>
+
+                                <li v-if="user.level === 1">
+                                    <a href="studentInfo.html"><i class="fa fa-table sub-icon-mg"
+                                                                  aria-hidden="true"></i><span
+                                            class="mini-sub-pro">学生信息</span></a>
+                                </li>
+                                <li>
+                                    <a href="xueyuanInfo.html"><i class="fa fa-table sub-icon-mg"
+                                                                  aria-hidden="true"></i><span
+                                            class="mini-sub-pro">学院信息</span></a>
+                                </li>
+                                <li>
+                                    <a href="zhuanyeInfo.html"><i class="fa fa-table sub-icon-mg"
+                                                                  aria-hidden="true"></i><span
+                                            class="mini-sub-pro">专业信息</span></a>
+                                </li>
+                                <li>
+                                    <a href="classInfo.html"><i class="fa fa-table sub-icon-mg"
+                                                                aria-hidden="true"></i><span
+                                            class="mini-sub-pro">课程信息</span></a>
+                                </li>
+
+                                <li>
+                                    <a href="xuankeInfo.html"><i class="fa fa-table sub-icon-mg" aria-hidden="true"></i><span
+                                            class="mini-sub-pro">选课信息</span></a>
+                                </li>
+
+
+                                <li>
+                                    <a href="javascript:void(0)" @click="personalPage" class="active-menu"><i
+                                            class="fa fa-user"></i>个人信息</a>
+                                </li>
+
+                            </ul>
+                        </li>
+
+                        <li>
+                            <a href="updatePassword.html"><i class="fa fa-unlock-alt"></i>修改密码</a>
+                        </li>
+                        <li>
+                            <a href="javascript:void(0)" @click="logout"><i class="fa fa-power-off"></i>退出登录</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+        <div class="col-md-10" style="background-color: #e6e6e6">
+            <div id="page-wrapper">
+                <div id="page-inner">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h1 class="page-header">
+                                <small>个人信息</small>
+                            </h1>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="panel panel-default" style="background-color: whitesmoke">
+                            <div class="panel-heading" style="background-color: whitesmoke">
+                                基本信息
+                            </div>
+                            <div class="panel-body">
+                                <form class="form-horizontal">
+                                    <div class="form-group">
+                                        <label class="col-sm-3 control-label">姓名</label>
+                                        <div class="col-sm-7">
+                                            <input type="text" class="form-control" v-model="entity.name"
+                                                   placeholder="请输入姓名">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-sm-3 control-label">性别</label>
+                                        <div class="col-sm-7">
+                                            <label class="radio-inline">
+                                                <input type="radio" name="sex" value="男" v-model="entity.sex"> 男
+                                            </label>
+                                            <label class="radio-inline">
+                                                <input type="radio" name="sex" value="女" v-model="entity.sex"> 女
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-sm-3 control-label">年龄</label>
+                                        <div class="col-sm-7">
+                                            <input type="number" class="form-control" v-model="entity.age"
+                                                   placeholder="请输入年龄">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-sm-3 control-label">学号</label>
+                                        <div class="col-sm-7">
+                                            <input type="text" class="form-control" v-model="entity.code"
+                                                   placeholder="请输入学号" readonly>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-sm-3 control-label">学分</label>
+                                        <div class="col-sm-7">
+                                            <input type="number" class="form-control" v-model="entity.score"
+                                                   placeholder="请输入学分" readonly>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-sm-3 control-label">所属学院</label>
+                                        <div class="col-sm-7">
+                                            <select class="form-control" v-model="entity.xueyuanId">
+                                                <option value="">请选择学院</option>
+                                                <option v-for="item in xueyuanObjs" :value="item.id">{{item.name}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </form>
+                                <div style="text-align: center; margin-top: 15px;">
+                                    <button class="btn btn-primary" @click="update()">保存</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 邮件发送模块 -->
+                    <div class="panel panel-default" style="margin-top: 20px; background-color: whitesmoke">
+                        <div class="panel-heading" style="background-color: whitesmoke">
+                            邮件发送
+                        </div>
+                        <div class="panel-body">
+                            <form class="form-horizontal">
+                                <div class="form-group">
+                                    <label class="col-sm-3 control-label">发件人</label>
+                                    <div class="col-sm-7">
+                                        <input type="email" class="form-control" v-model="email.from" placeholder="发件人邮箱">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-3 control-label">收件人</label>
+                                    <div class="col-sm-7">
+                                        <input type="email" class="form-control" v-model="email.to" placeholder="请输入收件人邮箱">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-3 control-label">主题</label>
+                                    <div class="col-sm-7">
+                                        <input type="text" class="form-control" v-model="email.subject" placeholder="请输入邮件主题">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-3 control-label">内容</label>
+                                    <div class="col-sm-7">
+                                        <textarea class="form-control" v-model="email.content" rows="5" placeholder="请输入邮件内容"></textarea>
+                                    </div>
+                                </div>
+                            </form>
+                            <div style="text-align: center; margin-top: 15px;">
+                                <button class="btn btn-primary" @click="sendEmail()">发送邮件</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="../js/jquery-1.10.2.js"></script>
+<script src="../js/bootstrap.min.js"></script>
+<script src="../js/jquery.metisMenu.js"></script>
+<script src="../js/custom-scripts.js"></script>
+<script src="../js/my.js"></script>
+<script src="../js/vue2.6.11/vue.min.js"></script>
+<script src="../js/vue2.6.11/axios.js"></script>
+<script src="../js/element/index.js"></script>
+
+<script>
+    function msg(type, msg) {
+        Vue.prototype.$message({
+            type: type,
+            message: msg,
+            duration: 2000,
+            offset: 100,
+            center: true
+        })
+    }
+    new Vue({
+        el: '#wrapper',
+        data: {
+            user: {},
+            entity: {},
+            xueyuanObjs: [],
+            // 邮件相关数据：直接默认填充系统发件人邮箱
+            email: {
+                from: '2412364827@qq.com',  // 直接写死系统配置的发件人邮箱
+                to: '2412364827@qq.com',    // 收件人默认也是这个邮箱
+                subject: '',
+                content: ''
+            }
+        },
+        created: function () {
+            const menuHeight = document.getElementById("main-menu").getElementsByTagName('li').length * 53;
+            const bodyHeight = document.getElementsByTagName("body")[0].clientHeight;
+            document.getElementById("nav-id").style.height = (menuHeight > bodyHeight ? menuHeight : bodyHeight) + 'px';
+
+            this.user = JSON.parse(localStorage.getItem('user'));
+            this.loadXueyuan();
+            this.loadData();
+        },
+        methods: {
+            loadData() {
+                axios.get("/getUser").then(res => {
+                    if(res.data.code === "0"){
+                        this.entity = res.data.data;
+                        // 【删除】原同步个人邮箱的逻辑（因为已经删除了个人信息的邮箱项）
+                    }else{
+                        msg("error",res.data.msg);
+                    }
+                })
+            },
+            loadXueyuan() {
+                axios.get("/xueyuanInfo").then(res => {
+                    if (res.data.code === '0') {
+                        this.xueyuanObjs = res.data.data;
+                    } else {
+                        msg("error", res.data.msg);
+                    }
+                })
+            },
+            update() {
+                axios.put("/studentInfo",this.entity).then(res=>{
+                    if(res.data.code === "0"){
+                        msg("success","保存成功");
+                        this.loadData();
+                    }else{
+                        msg("error",res.data.msg);
+                    }
+                })
+            },
+            // 邮件发送方法
+            sendEmail() {
+                // 简单验证
+                if (!this.email.from) {
+                    msg("warning", "请先完善个人邮箱信息");
+                    return;
+                }
+                if (!this.email.to) {
+                    msg("warning", "请输入收件人邮箱");
+                    return;
+                }
+                if (!this.email.subject) {
+                    msg("warning", "请输入邮件主题");
+                    return;
+                }
+                if (!this.email.content) {
+                    msg("warning", "请输入邮件内容");
+                    return;
+                }
+
+                // 发送邮件请求
+                axios.post("/email/send", this.email).then(res => {
+                    if (res.data.code === "0") {
+                        msg("success", "邮件发送成功");
+                        // 清空内容
+                        this.email.subject = "";
+                        this.email.content = "";
+                    } else {
+                        msg("error", res.data.msg || "邮件发送失败");
+                    }
+                }).catch(error => {
+                    msg("error", "请求失败，请稍后重试");
+                    console.error("邮件发送失败:", error);
+                });
+            },
+            logout() {
+                logout();//在my.js内
+            },
+            personalPage() {
+                // 个人信息页面跳转逻辑
+                window.location.href = "accountStudentInfo.html";
+            }
+        }
+    })
+</script>
+</body>
+</html>
